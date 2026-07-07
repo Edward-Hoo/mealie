@@ -18,16 +18,28 @@
       <SafeMarkdown v-if="parsedIng.note" class="note" :source="parsedIng.note" />
     </template>
     <template v-else>
-      <SafeMarkdown
-        v-if="parsedIng.name"
-        class="text-bold d-inline"
-        :source="parsedIng.name"
-      />
-      <SafeMarkdown
-        v-if="parsedIng.note"
-        class="note"
-        :source="parsedIng.note"
-      />
+      <template v-if="parsedIng.note && !parsedIng.quantity && !parsedIng.unit && parsedIng.name">
+        <SafeMarkdown
+          class="text-bold d-inline"
+          :source="parsedIng.note"
+        />
+        <SafeMarkdown
+          class="note"
+          :source="parsedIng.name"
+        />
+      </template>
+      <template v-else>
+        <SafeMarkdown
+          v-if="parsedIng.name"
+          class="text-bold d-inline"
+          :source="parsedIng.name"
+        />
+        <SafeMarkdown
+          v-if="parsedIng.note"
+          class="note"
+          :source="parsedIng.note"
+        />
+      </template>
     </template>
   </div>
 </template>
